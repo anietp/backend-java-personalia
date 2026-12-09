@@ -1,3 +1,7 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Scanner;
+
 String name;
 int age;
 String email;
@@ -9,7 +13,7 @@ LocalDate birthday;
 
 Scanner sc = new Scanner(System.in);
 
-void main(String[] args) {
+public void main(String[] args) {
     printMenu();
 
     setName();
@@ -25,7 +29,7 @@ void main(String[] args) {
     System.out.println("Afsluiten. Tot ziens!");
 }
 
-void printMenu() {
+public void printMenu() {
     System.out.println("======================================");
     System.out.println("Welkom bij de profiel app");
     System.out.println("Deze app zal het volgende uitvoeren:");
@@ -39,7 +43,7 @@ void printMenu() {
     System.out.println(" 8  - Vul je geboortedatum in");
 }
 
-void printProfile() {
+public void printProfile() {
     System.out.println();
     System.out.println("----- PROFIEL -----");
     System.out.println("Naam: " + name);
@@ -103,15 +107,21 @@ public void setPhone() {
 public void setHeight() {
     System.out.println("Voer je lengte in: ");
     double input = sc.nextDouble();
+
+    sc.nextLine(); // verwerkt de achtergebleven Enter
+
     height = input;
-    System.out.println("Lengte opgeslagen: " + age);
+    System.out.println("Lengte opgeslagen: " + height);
 }
 
 public void setWeight() {
     System.out.println("Voer je gewicht in: ");
     double input = sc.nextDouble();
+
+    sc.nextLine(); // verwerkt de achtergebleven Enter
+
     weight = input;
-    System.out.println("Gewicht opgeslagen: " + age);
+    System.out.println("Gewicht opgeslagen: " + weight);
 }
 
 // https://www.baeldung.com/java-scanner-read-date
