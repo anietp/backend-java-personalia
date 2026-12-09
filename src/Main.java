@@ -1,46 +1,128 @@
-
 String name;
-//    Definieer hier de variabelen
+int age;
+String email;
+String address;
+String phone;
+double height;
+double weight;
+LocalDate birthday;
 
+Scanner sc = new Scanner(System.in);
 
 void main(String[] args) {
     printMenu();
-    setName();
 
-//        Roep hier de andere methodes aan
+    setName();
+    setAge();
+    setEmail();
+    setAddress();
+    setPhone();
+    setHeight();
+    setWeight();
+    setBirthday();
 
     printProfile();
-    IO.println("Afsluiten. Tot ziens!");
+    System.out.println("Afsluiten. Tot ziens!");
 }
 
 void printMenu() {
-    IO.println("======================================");
-    IO.println("Welkom bij de profiel app");
-    IO.println("Deze app zal het volgende uitvoeren:");
-    IO.println(" 1  - Vul naam in");
-//        Vul hier het menu aan
-
+    System.out.println("======================================");
+    System.out.println("Welkom bij de profiel app");
+    System.out.println("Deze app zal het volgende uitvoeren:");
+    System.out.println(" 1  - Vul naam in");
+    System.out.println(" 2  - Vul leeftijd in");
+    System.out.println(" 3  - Vul email in");
+    System.out.println(" 4  - Vul je adres in");
+    System.out.println(" 5  - Vul je telefoonnummer in");
+    System.out.println(" 6  - Vul lengte in (cm)");
+    System.out.println(" 7  - Vul gewicht in (kg)");
+    System.out.println(" 8  - Vul je geboortedatum in");
 }
 
 void printProfile() {
-    IO.println();
-    IO.println("----- PROFIEL -----");
-    IO.println("Naam: " + name);
-//        Print hier de andere variabelen
+    System.out.println();
+    System.out.println("----- PROFIEL -----");
+    System.out.println("Naam: " + name);
+    System.out.println("Leeftijd: " + age);
+    System.out.println("Email: " + email);
+    System.out.println("Adres: " + address);
+    System.out.println("Telefoonnummer: " + phone);
+    System.out.println("Lengte: " + height);
+    System.out.println("Gewicht: " + weight);
+    System.out.println("BMI: " +  calculateBMI());
+    System.out.println("Geboortedatum: " + birthday);
 
-//        Roep de calculateBMI() methode aan.
-    IO.println("-------------------");
+    System.out.println("-------------------");
 }
 
-void setName() {
-    IO.print("Voer je volledige naam in: ");
-    String input = IO.readln().trim();
+public double calculateBMI() {
+    double heightInMeters = height / 100;
+    double resultBMI = weight / (heightInMeters * heightInMeters);
+    return resultBMI;
+}
+
+public void setName() {
+    System.out.println("Voer je volledige naam in: ");
+    String input = sc.nextLine().trim();
     name = input;
-    IO.println("Naam opgeslagen: " + name);
+    System.out.println("Naam opgeslagen: " + name);
 }
 
+public void setAge() {
+    System.out.println("Voer je leeftijd in: ");
+    int input = sc.nextInt();
 
-//        Schrijf hier de andere methodes
+    // https://medium.com/@bilsinak/javas-nextint-issue-with-strings-7d5bdb4bd7b2
+    sc.nextLine(); // verwerkt de achtergebleven Enter
+
+    age = input;
+    System.out.println("Leeftijd opgeslagen: " + age);
+}
+
+public void setEmail() {
+    System.out.println("Voer je email in: ");
+    String input = sc.nextLine().trim();
+    email = input;
+    System.out.println("Email opgeslagen: " + email);
+}
+
+public void setAddress() {
+    System.out.println("Voer je adres in: ");
+    String input = sc.nextLine().trim();
+    address = input;
+    System.out.println("Adres opgeslagen: " + address);
+}
+
+public void setPhone() {
+    System.out.println("Voer je telefoonnummer in: ");
+    String input = sc.nextLine().trim();
+    phone = input;
+    System.out.println("Telefoonnummer opgeslage: " + phone);
+}
+
+public void setHeight() {
+    System.out.println("Voer je lengte in: ");
+    double input = sc.nextDouble();
+    height = input;
+    System.out.println("Lengte opgeslagen: " + age);
+}
+
+public void setWeight() {
+    System.out.println("Voer je gewicht in: ");
+    double input = sc.nextDouble();
+    weight = input;
+    System.out.println("Gewicht opgeslagen: " + age);
+}
+
+// https://www.baeldung.com/java-scanner-read-date
+public void setBirthday() {
+    System.out.println("Voer geboortedatum in (jjjj-mm-dd): ");
+    String input = sc.next();
+
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    birthday = LocalDate.parse(input, formatter);
+    System.out.println("Geboortedatum opgeslagen: " + birthday);
+}
 
 
 
